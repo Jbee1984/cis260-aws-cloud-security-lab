@@ -13,20 +13,6 @@ The lab runs in an AWS Academy Learner Lab account ($50 total credit, restricted
 
 ---
 
-## Project history
-
-Each row is a day I worked on the project, with the proof for it. GitHub shows commit times in UTC, so work on the evening of October 22 (Chicago time) appears as October 23. The full list of uploads is on the [commits page](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commits/main).
-
-| Date | What I did | Proof |
-|---|---|---|
-| Aug 28 – Sep 4 | Chose the topic, wrote the proposal, got Learner Lab access | Proposal submitted on Brightspace |
-| Oct 2 (Fri) | Build day: network, server access, CloudTrail logging, SNS and EventBridge alerts; TEST-01 and TEST-02 passed | 40 screenshots named `2026-10-02_…`, each with its capture time in [evidence/manifest.md](evidence/manifest.md); [work log](docs/work-log.md#2026-10-02-fri--build-day-network-server-access-logging-alerting-tests-1-and-2) |
-| Oct 9 (Fri) | Midterm presentation; first upload of the project to GitHub | [`aeb7d24`](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commit/aeb7d24); [work log](docs/work-log.md#2026-10-09-fri--midterm-presentation-no-aws-work) |
-| Oct 14 (Wed) | Considered automatic revocation and decided against it | [work log](docs/work-log.md#2026-10-14-wed--considered-automatic-revocation-not-used) |
-| Oct 22 (Thu) | Wrote the Lambda incident processor and its 23 tests; evening lab session ran TEST-03 to TEST-07, all passed | 36 screenshots named `2026-10-22_…`; [`7a658c0`](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commit/7a658c0); [work log](docs/work-log.md#2026-10-22-thu--lambda-written-and-tested-evening-lab-session-tests-37-all-pass) |
-| Nov 12 – 13 | Published the remaining evidence; added the quickstart, workspace setup, troubleshooting, and FAQ | [`08d8b51`](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commit/08d8b51), [`c6794b6`](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commit/c6794b6), [`54a21ab`](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commit/54a21ab), [`e69592b`](https://github.com/Jbee1984/cis260-aws-cloud-security-lab/commit/e69592b); [work log](docs/work-log.md#2026-11-12-to-11-13-thufri--documentation-pass-and-repository-update-no-aws-work) |
-| Dec 4 (Fri) | Recorded the demo; finished the paper and slides | [Demo video](https://livestudentccc-my.sharepoint.com/:v:/g/personal/jbanks121_student_ccc_edu/IQCDD5yxoHsST4OdMws2m7ZvAchcwa1WMmO_A0_KE6P5Yjs?e=e0tIgO); [work log](docs/work-log.md#2026-12-04-fri--demo-recording-and-final-deliverables) |
-
 ## Current status — December 4, 2026
 
 | Component | Status | Evidence |
