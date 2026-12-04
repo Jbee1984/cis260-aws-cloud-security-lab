@@ -5,6 +5,23 @@ Each entry records the goal, what changed and why, evidence, problems, budget, a
 
 ---
 
+## 2026-12-04 (Fri) — Demo recording and final deliverables
+
+**Goal:** record the end-to-end demo and finish the final paper, slides, and repository before the deadline.
+**Learner Lab session started:** about 12:22 PM CST (18:22 UTC). Times in this entry are CST (UTC−6), because daylight saving time ended in November.
+
+| What I did | Why | Evidence |
+|---|---|---|
+| Recorded the demo (6 min 20 s) by clicking through the console: 0 inbound rules → added TCP 8080 with the group itself as the source (rule `sgr-0da85af6af5af0e4b`) → both alert emails arrived at 12:25 PM → the S3 incident record and the CloudTrail event matched on event ID `435c422d-56c0-4666-aa77-128b47f934bb` (12:25:17 PM) → removed the rule, back to 0 inbound rules at about 12:29 PM | The rubric asks for a demo, and this shows the whole alert-to-record path in one take | [Demo video](https://livestudentccc-my.sharepoint.com/:v:/g/personal/jbanks121_student_ccc_edu/IQCDD5yxoHsST4OdMws2m7ZvAchcwa1WMmO_A0_KE6P5Yjs?e=e0tIgO) |
+| Blurred my email address in the recording and in 13 email screenshots, and updated their hashes in the manifest | The address appears only inside the unsubscribe and support links; nothing about the alerts is hidden | [evidence/manifest.md](../evidence/manifest.md) |
+| Linked the demo from the README, updated the status, the cost answer, and the timeline, and added this project history | Final repository for grading | [README](../README.md) |
+
+**Budget:** the Learner Lab showed **$4.60 of $50** used (read about 12:30 PM CST). See the [cost log](cost-log.md).
+**Shutdown:** the test rule was removed on camera; the lab timer stops the server when the session ends.
+**Next task:** present the project (December 4 or December 11).
+
+---
+
 ## 2026-11-12 to 11-13 (Thu–Fri) — Documentation pass and repository update (no AWS work)
 
 **Goal:** bring the repository up to date with everything from the final lab session and make the main page usable by someone who has never seen the project.
