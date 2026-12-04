@@ -7,6 +7,8 @@ A small AWS lab I built from scratch to practice the full incident-response loop
 
 The lab runs in an AWS Academy Learner Lab account ($50 total credit, restricted IAM permissions). Most of the system is AWS configuration, with every setting explained. The one piece of code is a small Python Lambda function ([lambda/](lambda/)) with 23 offline tests and a line-by-line explanation, deployed and tested end to end.
 
+**Demo video (6 min):** [watch the recorded demo](https://livestudentccc-my.sharepoint.com/:v:/g/personal/jbanks121_student_ccc_edu/IQCDD5yxoHsST4OdMws2m7ZvAchcwa1WMmO_A0_KE6P5Yjs?e=e0tIgO). It adds a risky firewall rule, follows the alert email, the S3 incident record, and the CloudTrail event, then removes the rule.
+
 **Result: all 7 controlled tests passed** (Tests 1–2 on Oct 2, Tests 3–7 on Oct 22), and every alert can be matched to its CloudTrail event ID.
 
 ---
@@ -27,7 +29,7 @@ The lab runs in an AWS Academy Learner Lab account ($50 total credit, restricted
 | Lambda `cis260-incident-processor` (incident records + readable alerts) + private bucket `cis260-incident-records-jbanks` | ✅ **Deployed 2026-10-22**: 23/23 offline tests, 2/2 synthetic, every real event recorded with its CloudTrail event ID, 0 errors | [lambda/](lambda/), [test output](evidence/logs/2026-10-22_lambda-offline-tests.txt), 2026-10-22_61–_64, _70 |
 | Least-privilege IAM policies (what LabRole should be split into) | ✅ Written (reference; Learner Lab blocks creating roles) | [config/iam/](config/iam/), [least-privilege.md](docs/least-privilege.md) |
 | **TEST-03** blocked vs. allowed traffic · **TEST-04** CPU alarm · **TEST-05** S3 control · **TEST-06** Lambda end to end · **TEST-07** alert-rule tampering (the security improvement) | ✅ **All PASS** (2026-10-22) | [test plan](docs/test-plan.md), [IR-03](incidents/IR-03-blocked-vs-allowed-traffic.md), [IR-04](incidents/IR-04-cpu-alarm.md), [IR-05](incidents/IR-05-alert-rule-disabled.md), [control improvement](docs/control-improvement.md) |
-| Demo recording | 📅 To record | — |
+| Demo recording | ✅ **Recorded 2026-12-04** (6 min 20 s, 1080p): add a rule, alert email, S3 record, CloudTrail event, remove the rule | [Watch the demo](https://livestudentccc-my.sharepoint.com/:v:/g/personal/jbanks121_student_ccc_edu/IQCDD5yxoHsST4OdMws2m7ZvAchcwa1WMmO_A0_KE6P5Yjs?e=e0tIgO) |
 
 ## How it works
 
@@ -135,9 +137,9 @@ Expected: `Ran 23 tests ... OK` ([saved output from 2026-10-22](evidence/logs/20
 - **What would you change about LabRole?** Split it into three least-privilege roles. The policies are written in [config/iam/](config/iam/) and explained in [docs/least-privilege.md](docs/least-privilege.md).
 - **Why Session Manager instead of SSH?** No inbound port, no keys, and every session is in CloudTrail ([D-01](docs/decisions.md#d-01--session-manager-instead-of-ssh)).
 - **Why no NAT gateway?** About $1.08/day versus $0.12/day for a public IPv4 address, and inbound stays closed either way ([D-04](docs/decisions.md#d-04--internet-gateway-and-public-ip-instead-of-a-nat-gateway)).
-- **What does it cost?** The Learner Lab showed $2.40 of the $50 credit used after the final test session on October 22, and that figure includes earlier work in the same lab account. A stopped server still pays for its disk, about $0.04 a day ([docs/cost-log.md](docs/cost-log.md)).
+- **What does it cost?** The Learner Lab showed $4.60 of the $50 credit used on December 4, 2026, the day of the demo recording. That figure includes all earlier work in the same lab account; it was $2.40 after the final test session on October 22. A stopped server still pays for its disk, about $0.04 a day ([docs/cost-log.md](docs/cost-log.md)).
 - **What does it not detect?** Malware, denial of service, or real customer data were never in scope. The integrity rule watches one alert rule; `DeleteRule`, `RemoveTargets`, and CloudTrail `StopLogging` are next steps ([docs/control-improvement.md](docs/control-improvement.md#what-it-does-not-cover-residual-risk)).
-- **Are the screenshots edited?** No. They are the unredacted originals, each with its SHA-256 hash in [evidence/manifest.md](evidence/manifest.md).
+- **Are the screenshots edited?** Only to blur my email address in 13 email and SNS screenshots, where it sits inside the unsubscribe and support links. Nothing else is changed. Each file has its SHA-256 hash in [evidence/manifest.md](evidence/manifest.md).
 
 ## Repository map
 
@@ -156,11 +158,11 @@ Expected: `Ran 23 tests ... OK` ([saved output from 2026-10-22](evidence/logs/20
 | [lambda/](lambda/README.md) | The code, its tests, and deploy steps |
 | [config/](config/README.md) | Event patterns and IAM policies |
 | [incidents/](incidents/) | Incident records for each controlled test (and a template) |
-| [evidence/](evidence/manifest.md) | Original (unredacted) screenshots, log samples, test output, and the evidence manifest with SHA-256 hashes |
+| [evidence/](evidence/manifest.md) | Original screenshots (email address blurred in 13), log samples, test output, and the evidence manifest with SHA-256 hashes |
 
 ## What is deliberately *not* in this repository
 
-- No secret keys, passwords, or session tokens. The screenshots are published unredacted, so they show the Learner Lab account ID, my source IP address, my lab user name and school email address, and the IDs of temporary access keys (the short-lived key IDs only, never a secret key) (see [evidence/manifest.md](evidence/manifest.md)).
+- No secret keys, passwords, or session tokens. The screenshots show the Learner Lab account ID, my source IP address, my lab user name, and the IDs of temporary access keys (the short-lived key IDs only, never a secret key) (see [evidence/manifest.md](evidence/manifest.md)).
 - No raw CloudTrail logs. Originals stay offline; only redacted samples are published.
 - No credentials of any kind. The Lambda function gets its permissions from its execution role, never from keys in code.
 
@@ -174,7 +176,7 @@ Expected: `Ran 23 tests ... OK` ([saved output from 2026-10-22](evidence/logs/20
 | Oct 22 | Lambda incident processor, 23 offline tests, least-privilege policies, final test procedures | ✅ |
 | Oct 22 (evening) | TEST-03 to TEST-07 run and passed; Lambda deployed; incident records IR-03 to IR-05 | ✅ |
 | Nov 12 – 13 | README pass (quickstart, workspace setup, troubleshooting, FAQ); post-session evidence published | ✅ |
-| Before Dec 4 | Demo recording; final paper; final slides | 📅 |
+| Dec 4 | Demo recording; final paper; final slides | ✅ |
 | Dec 4 | Final paper, repository, and slides due before class | 📅 |
 | Dec 4 and Dec 11 | Final presentations | 📅 |
 
